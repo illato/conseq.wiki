@@ -131,3 +131,41 @@ This is a good idea and could give a grounded feel to the view that might otherw
 
 Sam and John provided excellent feedback, all of which we will keep in mind as we proceed.
 
+# Entry 5: Focus + Context (Zoom) Functionality - Alex
+
+![image14](https://user-images.githubusercontent.com/11773171/205399645-87b0efd8-ddd1-45e4-9dc0-197f95c11354.png)
+
+When working with the focus-only sequence-error histogram, it was difficult to select nucleotide positions that were surrounded by higher error bars. This was one of the high value-added areas we wanted to address early on. Implementing a rescale of the X-axis on zoom would have been sufficient, but context would be lost while zoomed if we settled on this solution. For this reason, I implemented a zoom feature on the existing focus and added a context below. One additional benefit of the context view is the ability to move the brushed region to traverse the x-axis nucleotide position (rather than zoom out and/or click and drag repeatedly).
+
+![image4](https://user-images.githubusercontent.com/11773171/205399681-c9934150-96dc-49da-ad27-81e8d0bcce76.png)
+
+One difficulty was the existing transitions on the nucleotide error bars. Aesthetically pleasing transitions existed for the case where data is loaded in, such as when switching to another sequence bin. However, when traversing the X-axis using the context brush, the X-axis would move and the bars would lag behind by the transition duration. 
+
+Upon investigating this, I found that I could mitigate the issue and resolve a performance issue with my initial F+C implementation. The MVP (minimum viable product) implementation of the F+C feature simply redrew the bars, which was highly inefficient. Selecting the appropriate rect elements and updating their x attribute was sufficient and reduced computational expense. 
+While working in this part of the code, I also refactored the filtering of all data upon bin change for a 3x yield in processing expense. 
+
+TODO: The filtering of sequences into bins could likely stand further improvement by creating a dictionary of bins that is sorted once. On launch, the default bin would be sorted immediately and the remaining bins can be asynchronously. Alternatively, we may be able to rollup the data by grouping by bin and then start/end/insert within bins. For the current single-bin view, the current implementation is not a hindrance, but as we implement the multi-bin view this issue may need to be addressed.
+
+![image8](https://user-images.githubusercontent.com/11773171/205399750-3de7376f-3b72-438f-8b11-94b5564dfc2c.png)
+
+TODO: In order to reduce complexity and maximize code reuse, the focus and context were placed into separate SVGs. Now that the implementation is fairly mature, we may be in a better place to re-evaluate if this is still the case. The focus and context are currently in a container that will allow them to flex, given enough room, which causes the behavior seen above. Simply adding a break element between them resolves the issue. So, if we want to stay with the current design, this validates that we can use simple CSS or HTML to mitigate the undesirable behavior.
+ 
+![image10](https://user-images.githubusercontent.com/11773171/205399787-da2b4d3e-81ef-4c93-9948-488bf6b1b1ca.png)
+
+# Entry 6: Sequence Text Highlighter - Caleb
+This is more of a rough draft attempt - it does what I want it to do, but it doesn’t look… professional. Still mulling it over.
+
+I wanted to include functionality that would highlight what a sequence looks like over a chosen section of the barchart. Each x-axis value has a corresponding nucleotide in the sequence, and in exploring the data one would want to know what that nucleotide is in addition to the surrounding nucleotides. You can click on it and see the subsequence in the table… but it doesn’t scratch the immediate itch of “what am I looking at right now?”
+
+So I added the following functionality. A grey, transparent box runs along the bottom, highlighting the nucleotides depicted. Blue lines expand to the top, like a magnification illustration. And the given sequence is conveyed at the top.
+
+<img width="521" alt="image16" src="https://user-images.githubusercontent.com/11773171/205399936-4ffe1c71-48cb-4900-81e2-a4df3db2897e.png">
+
+This view is perhaps more clear when you zoom in substantially.
+
+<img width="531" alt="image2" src="https://user-images.githubusercontent.com/11773171/205399984-26495f07-db8e-49f2-a769-e47048e59e06.png">
+
+I feel like it’s still not very professional-looking, but am running out of ideas on how to chang that.
+
+TODO: Review this functionality with peers/the TA. Does anyone have any ideas on how to make it look better?
+
