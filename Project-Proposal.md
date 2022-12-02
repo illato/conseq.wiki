@@ -41,7 +41,7 @@ The current plan for the data format is to use a table with the following column
 While not expecting too much cleanup, we will be considering ways to compress this data for use in the visualization. There are many individual differences between each binned sequence and their consensus, and having a CSV file to the order of millions of rows would not be out of scope for some projects. One example for how we may do that is to group all identical errors (same ‘start’, ’end’, and ‘insert’ values) and add a column that lists bin numbers where that error was identified, substantially shortening the table. One potential problem with this approach is the computational expense of getting all the errors for a particular bin. As we implement features that view the data from different angles, we will continue to evaluate the implications on size/performance balance. At scale, a database (e.g., SQLite) may be a more practical solution, but this is outside the scope of this project – the primary focus being visualization.
 
 # Visualization Design
-## Prototype Visual 1:
+## Prototype Visual 1
 
 <img width="516" alt="Screen Shot 2022-12-02 at 2 38 52 PM" src="https://user-images.githubusercontent.com/11773171/205394680-5a84153f-09a8-42b7-92be-916887935b78.png">
 
@@ -71,7 +71,7 @@ The first prototype was designed primarily with function in mind - searching for
             2. To highlight the difference, a color change for the differential area would likely be required.
     2. Because this table would be pretty long, we’d likely need a cutoff of how many were presented at any given time. Say, it shows 20 rows, then provides the option of showing the next 20, etc.
 
-We started tinkering with what this may look like and created the following graphic for the bar chart (b) and the table (c), with the bar at index 1271 of the bar chart selected.
+We started tinkering with what this may look like and created the following graphic for the bar chart (2) and the table (3), with the bar at index 1271 of the bar chart selected.
 
 <img width="673" alt="Screen Shot 2022-12-02 at 2 39 07 PM" src="https://user-images.githubusercontent.com/11773171/205394881-575e0dd7-d4e4-4c37-87f1-a8ebd95877c8.png">
 
@@ -79,11 +79,11 @@ We started tinkering with what this may look like and created the following grap
 
 <img width="622" alt="Screen Shot 2022-12-02 at 2 39 18 PM" src="https://user-images.githubusercontent.com/11773171/205394993-79a51190-61aa-41c3-a1d6-216cde1e1858.png">
 
-This visual was designed for portraying a single bin of sequences/consensus in a way that encapsulated all the data of b) and c) of prototype visual 1. There are three new representations introduced, namely a circular representation of the consensus sequence (left), a dynamic method for zooming in on particular subsections of that sequence (middle), and a tree representation of specific errors and their frequency (right).
+This visual was designed for portraying a single bin of sequences/consensus in a way that encapsulated all the data of (1) and (2) of prototype visual 1. There are three new representations introduced, namely a circular representation of the consensus sequence (left), a dynamic method for zooming in on particular subsections of that sequence (middle), and a tree representation of specific errors and their frequency (right).
 
-1. The circle represents a kind of circular representation of the bar chart in 1.b. The circle itself is made of the nucleotides of the consensus sequences, with bars extending from the outside of the circle indicating frequency of errors (y-axis of the bar chart). 
+1. The circle represents a kind of circular representation of the bar chart in visual 1 (section 2). The circle itself is made of the nucleotides of the consensus sequences, with bars extending from the outside of the circle indicating frequency of errors (y-axis of the bar chart). 
     1. Optional: We could color these bars based on the specific nucleotide at that index, one each for adenosine, thymine, cytosine, and guanine (ATCG).
-2. The diagram in the middle of the above drawing would be formed from the dotted-line square drawn in a) above. Interactively drawing this square, all nucleotides outside of the square are filtered out, and the selected portions would expand to fill the circle. The nucleotide font size would likely increase to fill the circle as best as possible.
+2. The diagram in the middle of the above drawing would be formed from the dotted-line square drawn above. Interactively drawing this square, all nucleotides outside of the square are filtered out, and the selected portions would expand to fill the circle. The nucleotide font size would likely increase to fill the circle as best as possible.
 3. The diagram on the right was a method we invented for portraying the frequency of specific errors at a given index. After clicking on a nucleotide (‘C’ was selected above), the bar previously used to indicate error frequency would be replaced by a tree. We may constrain the number of nucleotide indices that can have a tree expanded at a given time, possibly even to a single index. In this case, clicking on another index’s bar would collapse any open tree. A tree would have the following characteristics:
     1. The area of each node is used to express the frequency of all collective errors of the nodes in child branches. Therefore later nodes are either the same size as the parent or smaller.
     2. A single ‘trunk’ from the circle to the first node. This merely extends it away from the remainder of the circle.
@@ -96,18 +96,18 @@ This visual was designed for portraying a single bin of sequences/consensus in a
 
 This prototype was developed to address two primary concerns. One, we felt we hadn’t found a good way to visualize a consensus sequence in its entirety out of zooming options. With over a thousand base pairs or ‘ticks’ in a theoretical bar chart, these have not scaled well with our ideas. Second, we wonder if the line chart described in 1.a would become too cluttered to be meaningful. If there’s a line for each consensus, and there are over 500 consensus sequences, there may be too much data for a line graph to reliably capture. So, this visual has the following characteristics:
 
-1. The initial view will show all the errors from all the bins combined into one bar chart (left). These would share all characteristics of the bar chart in 1.b, but represent all bins instead of just one. This would reduce the clutter of a line graph. However, to inspect the individual contributions of specific bins, one can highlight a portion of the peaks to trigger the second view.
+1. The initial view will show all the errors from all the bins combined into one bar chart (left). These would share all characteristics of the bar chart in visual 1 (section 2), but represent all bins instead of just one. This would reduce the clutter of a line graph. However, to inspect the individual contributions of specific bins, one can highlight a portion of the peaks to trigger the second view.
 2. The second view is a grid of boxplots (middle left). After selecting a section of bars in the initial view, the program would determine which bins had on average the greatest percentage contribution of errors for the selected section. Each bin boxplot would be shown, starting with the top six ‘contributing’ bins. 
     1. The selected portions would be highlighted in each boxplot of the grid, likely by changing their color.
     2. There would be the option of revealing more boxplots after the initial six, either by expanding the bottom to reveal more than six boxplots or by being able to switch views to numbers seven through twelve, then thirteen through eighteen, etc.
-3. The final view would be a barchart (middle right) and table (right), similar to what was described in prototype 1.b and 1.c. However, we altered the interactivity of the chart.
+3. The final view would be a barchart (middle right) and table (right), similar to what was described in prototype visual 1 (sections 2 and 3). However, we altered the interactivity of the chart.
     1. Instead of interactively choosing a single bar in the bar chart, there would be a slider that ran along the bottom of the graph. Moving this slighter would highlight specific nucleotides by enlarging or magnifying them compared to their neighbors. The slider would only be able to highlight one nucleotide at a time, simultaneously magnifying the nucleotide and changing the color of the bar represented by that nucleotide (much like a mouseover event changing its color). When the slider is released, the table would filter according to the selected nucleotide index.
 
 ## Final Visual
 
 <img width="542" alt="Screen Shot 2022-12-02 at 2 39 54 PM" src="https://user-images.githubusercontent.com/11773171/205395095-e78f0307-fd28-4b1c-a2e0-46f6485de343.png">
 
-This visual summarizes several of our prototype ideas into a single graph. Note that we are allowing the user to choose between a “Histogram and Table” view as well as a “Circular Diagram” view, as described in 3.b and 3.c respectively.
+This visual summarizes several of our prototype ideas into a single graph. Note that we are allowing the user to choose between a “Histogram and Table” view as well as a “Circular Diagram” view, as described in visual 3 (sections 2 and 3, respectively).
 
 We are currently settling on the line graph method (1.a) for showing the high-level consensus sequence comparisons, as that would allow us to select bins that have abnormal error patterns. This would be at the top of the visual.
 This would be the histogram and table chart from 1.b and 1.c respectively. Some additions/alterations to the original idea described in prototype 1:
