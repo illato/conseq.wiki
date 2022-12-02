@@ -43,6 +43,7 @@ While not expecting too much cleanup, we will be considering ways to compress th
 # Visualization Design
 ## Prototype Visual 1:
 
+<img width="516" alt="Screen Shot 2022-12-02 at 2 38 52 PM" src="https://user-images.githubusercontent.com/11773171/205394680-5a84153f-09a8-42b7-92be-916887935b78.png">
 
 The first prototype was designed primarily with function in mind - searching for and obtaining specific data in a format scientists are familiar with. There are three components to this prototype visual, a line graph (top left), bar chart (top right), and a table (bottom). 
 
@@ -72,11 +73,11 @@ Because this table would be pretty long, we’d likely need a cutoff of how many
 
 We started tinkering with what this may look like and created the following graphic for the bar chart (b) and the table (c), with the bar at index 1271 of the bar chart selected.
 
-
-
+<img width="673" alt="Screen Shot 2022-12-02 at 2 39 07 PM" src="https://user-images.githubusercontent.com/11773171/205394881-575e0dd7-d4e4-4c37-87f1-a8ebd95877c8.png">
 
 ## Prototype Visual 2
 
+<img width="622" alt="Screen Shot 2022-12-02 at 2 39 18 PM" src="https://user-images.githubusercontent.com/11773171/205394993-79a51190-61aa-41c3-a1d6-216cde1e1858.png">
 
 This visual was designed for portraying a single bin of sequences/consensus in a way that encapsulated all the data of b) and c) of prototype visual 1. There are three new representations introduced, namely a circular representation of the consensus sequence (left), a dynamic method for zooming in on particular subsections of that sequence (middle), and a tree representation of specific errors and their frequency (right).
 
@@ -91,6 +92,7 @@ A single branch is then created for each specific error identified at that nucle
 
 ## Prototype Visual 3
 
+<img width="620" alt="Screen Shot 2022-12-02 at 2 39 31 PM" src="https://user-images.githubusercontent.com/11773171/205395049-8f96d6e5-6434-44f4-8f2f-ce2fd9c6852b.png">
 
 This prototype was developed to address two primary concerns. One, we felt we hadn’t found a good way to visualize a consensus sequence in its entirety out of zooming options. With over a thousand base pairs or ‘ticks’ in a theoretical bar chart, these have not scaled well with our ideas. Second, we wonder if the line chart described in 1.a would become too cluttered to be meaningful. If there’s a line for each consensus, and there are over 500 consensus sequences, there may be too much data for a line graph to reliably capture. So, this visual has the following characteristics:
 
@@ -103,6 +105,7 @@ Instead of interactively choosing a single bar in the bar chart, there would be 
 
 ## Final Visual
 
+<img width="542" alt="Screen Shot 2022-12-02 at 2 39 54 PM" src="https://user-images.githubusercontent.com/11773171/205395095-e78f0307-fd28-4b1c-a2e0-46f6485de343.png">
 
 This visual summarizes several of our prototype ideas into a single graph. Note that we are allowing the user to choose between a “Histogram and Table” view as well as a “Circular Diagram” view, as described in 3.b and 3.c respectively.
 
@@ -114,3 +117,5 @@ This would be the circular graph described in prototype 2. The nucleotide highli
 Note: We opted to not use the slider because it would not translate well to the circular diagram.
 For all zoom/selection functions, there will be means to return to the initial state.
 For the 3.b.ii description:
+
+<img width="463" alt="Screen Shot 2022-12-02 at 2 40 04 PM" src="https://user-images.githubusercontent.com/11773171/205395139-7e537083-8a6f-4aeb-9b01-40c061731175.png">
