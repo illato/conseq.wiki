@@ -169,3 +169,24 @@ I feel like it’s still not very professional-looking, but am running out of id
 
 TODO: Review this functionality with peers/the TA. Does anyone have any ideas on how to make it look better?
 
+# Entry 7: Multiple Histograms based on Error Type - Caleb
+
+During our milestone meeting, the TA Tripti Agarwal recommended we have a new view for visualizing the distribution of error types across the histogram. After some discussion, it was decided to have an optional "multi-histogram" view - with a checkbox or button one could expand the current histogram view to see individual, error-type-specific histograms.
+
+I opted to mimic the zoom context parameters for these histograms. The extra views wouldn't be clickable, nor full size - their primary function is simply to demonstrate how specific error types cluster (or fail to cluster) at various indices of the consensus in addition to providing a broad view of error type frequency. There also didn't include a y-axis for these extra histograms.
+
+Original view, with the checkbox unchecked (default):
+
+<img width="733" alt="Screen Shot 2022-12-02 at 3 35 15 PM" src="https://user-images.githubusercontent.com/11773171/205401372-8fde884b-9353-48ce-8b2b-d49b413fd148.png">
+
+When checked, additional histograms below main histogram and zoom context:
+
+<img width="729" alt="Screen Shot 2022-12-02 at 3 35 25 PM" src="https://user-images.githubusercontent.com/11773171/205401415-5dcf838a-d1b1-4c36-b91b-6a1a8bf2ab48.png">
+
+Full view of additional histograms:
+
+<img width="526" alt="Screen Shot 2022-12-02 at 3 35 35 PM" src="https://user-images.githubusercontent.com/11773171/205401457-f83c9133-dbdc-4ebc-ab6e-7cf42c3a7ccf.png">
+
+
+
+
