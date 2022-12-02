@@ -85,3 +85,49 @@ TODO: I never did make a great line division between grouped rows. I have a smal
 TODO: On that note, the spacing still feels off to me. Maybe center the text everything, just like the header? Increase the width of the unlabelled column and decrease it for Frequency? Something to chew on.
 
 TODO: It’s not necessary, but I couldn’t get the up/down sorting arrows to appear like we did for homework 4. That would be a benefit to the table.
+
+# Entry 4: Peer Feedback - Alex
+See “Data Processing” above.
+
+* Line Graph
+    * Sam Himes
+        * What is the purpose of looking at all bins at same time (line graph)
+    * Sam Himes
+        * Draw confidence interval area and only color lines that come outside this std dev/etc.
+    * John Stanley
+        * Consider making y-axis be Std Dev which would spread data more
+    * John Stanley
+        * Consider adding dot/point selection
+    * Sam Himes
+        * Consider a slider to increase/decrease confidence intervals (e.g., if 99% confidence already has a bunch of lines colored, adjusting to 95% might reduce to a few that lines are colored. Maybe standard deviation instead 
+            * (e.g., 1-std many lines colored, increase to 3-std and only a few are colored)
+* Histogram/Bar Chart
+    * John Stanley
+        * Consider making y-axis be percent or adding second y for comparability among bins
+* Radial/Tree
+    * John Stanley
+        * Be careful to avoid clutter
+    * Sam Himes
+        * Rotate on different selection
+    * John Stanley/Sam Himes
+        * Numbers of sum(count) in each insert/delete/mutate parent node if room
+
+
+During peer feedback, we highlighted our difficulty in determining how to approach the global, multi-bin view. For this reason, we solicited as much feedback regarding the Line Graph as possible and John/Sam were happy to oblige, providing many plausible approaches we had yet to consider.
+
+The primary obstacle with the global view is that, unlike the other views which are limited to one bin’s consensus sequence and error profile, the global view may have any number of bins’ consensus sequence error profiles.
+
+In hindsight, after recent lecture material, their suggestions essentially boil down to integrating an analytic component into the view.
+
+One implementation could be to add a global line with a confidence band along the nucleotide position and have an interactive component to adjust the extent of the band, using this as a filtering mechanism.
+
+We will find out more as we progress through the implementation, but whatever the case, applying analytic methods will certainly be of value–even if the implementation differs slightly.
+
+The only feedback regarding the implementation of the single-bin histogram/bar chart was comparability among bins, such as when switching between bins. The note here was to consider adding a second Y-axis that is based on percent rather than absolute magnitude. We intend to keep this in mind; however, if we find a decent solution to our global view implementation, this may be redundant.
+
+Regarding the Radial/Tree view, the common concern was space constraints and clutter considerations. This will be one of our primary obstacles to achieving a clean feeling implementation; however, the suggestion to rotate the nucleotide sequence on selection of a different nucleotide position will help toward that end. In the case that a nucleotide position has already been selected and the tree for that location is expanded, selecting another position will collapse the existing tree, rotate the sequence, and expand the tree for the selection position in the same location the tree was previously.
+
+This is a good idea and could give a grounded feel to the view that might otherwise be overwhelming and floating.
+
+Sam and John provided excellent feedback, all of which we will keep in mind as we proceed.
+
