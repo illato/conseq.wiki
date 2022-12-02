@@ -46,3 +46,42 @@ TODO: I still need to label the axes. The y-axis is an error count, and the x-ax
 TODO: There’s a gap between the last nucleotide (~1320) and the end of the graph. It should go right to the end.
 
 TODO: I notice some of the red bars in the above example are semi-hidden by black bars - they don’t quite make it to the x-axis. I should probably adjust that so that smaller ones are more visible. 
+
+# Entry 3: Table - Caleb
+I wrote up some basic table code. The table has 5 columns, namely the nucleotide index, the error type, the frequency, an unlabeled description column, and the sequence comparison. All table values are text-based, but I did some tricky coloring for some of them. Data was grouped by [start, end, insert] values, and each row indicates a group.
+
+First, the nucleotide index would just indicate the start index of a group. This is a bit generalized - for example, if a deletion took out the three nucleotides after the start index, the credit would still go to the first one. I don’t see a way around that.
+
+Second, the error type. I used the following code to determine if each value was a mutation, deletion, or insertion. I made a color scale for these three values. 
+
+```
+  determineErrorType(d){
+    if (d.start === d.end) {return 'insertion';}
+    else if (d.insert.length !== 0) { return 'mutation';}
+    else {return 'deletion'};
+  }
+```
+
+I haven’t found any edge cases where this function misassigns an error type, but I’ll keep an eye out.
+
+Third, frequency. This is just the number of values in each group, pretty straightforward.
+
+Fourth, sequence comparison. This was tricky - I wanted to highlight the difference between the consensus sequence and the read sequence, preferably altering the color so it matched the error type. I also needed to split each group into two rows so one sequence was right over the other, leaving the other column values blank in the second row, aside from the unlabeled column that distinguishes consensus from binned sequence. The letters of the sequences also needed to be the same width so you could have a 1:1 view of each nucleotide comparison.
+
+Ultimately, I got it to work. The sequence text wound up being three `<tspan>` objects, with the middle `<tspan>` colored by error type. I used a font that had identical character widths.
+
+<img width="695" alt="image12" src="https://user-images.githubusercontent.com/11773171/205398823-12c80b32-ec23-4f81-ad13-31840a7bfd42.png">
+
+I also included sorting functionality for all the labeled columns.
+
+<img width="697" alt="image15" src="https://user-images.githubusercontent.com/11773171/205398876-cc0b506f-afe0-4918-9c0f-8aac9c1bbff7.png">
+
+And, lastly, I created a constant object that would be shared between the barplot, setup, and table files. When one clicks on a bar in the barchart, in addition to highlighting in read it also filters the table to only include values from highlighted bars.
+
+![image14](https://user-images.githubusercontent.com/11773171/205398928-9c0d83ae-47b8-4c01-a54c-114a3af98bd3.png)
+
+TODO: I never did make a great line division between grouped rows. I have a small one that only reaches to the end of the first column, and it works, but it would probably work better if I could make it run entirely across.
+
+TODO: On that note, the spacing still feels off to me. Maybe center the text everything, just like the header? Increase the width of the unlabelled column and decrease it for Frequency? Something to chew on.
+
+TODO: It’s not necessary, but I couldn’t get the up/down sorting arrows to appear like we did for homework 4. That would be a benefit to the table.
