@@ -1,10 +1,8 @@
-# Basic Info
-
-## Title
+# Title
 
 Longread Sequencing - Evaluating Integrity of Consensus Sequence Generation from Reads Binned by Unique Molecular Identifiers (UMIs)
 
-## Team Members
+# Team Members
 
 Caleb Cranney
 Email: [caleb.cranney@utah.edu](mailto:caleb.cranney@utah.edu)
@@ -14,5 +12,5 @@ Alexander Millar
 Email: [alexander.millar@utah.edu](mailto:alexander.millar@utah.edu)
 uID: u0740821
 
-## Project Repository
+# Project Repository
 https://github.com/illato/conseq
