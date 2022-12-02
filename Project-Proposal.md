@@ -119,3 +119,9 @@ For all zoom/selection functions, there will be means to return to the initial s
 For the 3.b.ii description:
 
 <img width="463" alt="Screen Shot 2022-12-02 at 2 40 04 PM" src="https://user-images.githubusercontent.com/11773171/205395139-7e537083-8a6f-4aeb-9b01-40c061731175.png">
+
+# Other
+
+For timelines, including must-have, optional features, and project schedule, see `docs/Project_Proposal_v1.pdf`.
+
+
