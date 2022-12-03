@@ -187,6 +187,19 @@ Full view of additional histograms:
 
 <img width="526" alt="Screen Shot 2022-12-02 at 3 35 35 PM" src="https://user-images.githubusercontent.com/11773171/205401457-f83c9133-dbdc-4ebc-ab6e-7cf42c3a7ccf.png">
 
+# Entry 8 - Transition from PDF to Wiki - Caleb
+
+We were having problems synchronizing changes to the process book in PDF/Word format, so we moved it and related documents to this wiki.
+
+# Entry 9 - Adding Histogram Axis Labels - Alex and Caleb
+
+We realized we almost finalized our project without labeling the axes, a grave sin in this course.
+
+![convincing](https://user-images.githubusercontent.com/11773171/205458281-79ed2c16-ea4e-46b1-9526-e18a9b3247d6.png)
+
+They are now labeled.
+
+<img width="508" alt="Screen Shot 2022-12-03 at 12 22 32 PM" src="https://user-images.githubusercontent.com/11773171/205458200-4ff1362f-ddfc-4f18-a8aa-036a3b21097d.png">
 
 
 
