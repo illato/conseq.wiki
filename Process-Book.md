@@ -201,5 +201,15 @@ They are now labeled.
 
 <img width="508" alt="Screen Shot 2022-12-03 at 12 22 32 PM" src="https://user-images.githubusercontent.com/11773171/205458200-4ff1362f-ddfc-4f18-a8aa-036a3b21097d.png">
 
+# Entry 10 - Documentation and Code Hygiene - Alex
 
+As our codebase grew, we modularized our code into descriptively named methods; however, formal documentation was lagging behind. I added language specific documentation to the `Barplot` and `SequenceTable` classes. This not only helps developers and reviewers get and stay oriented, but also populates intelli-sense or code-hints in many IDE's. Going through and adding formal documentation requires that you review the code within the scope you are documenting--and often the scopes it interacts with--to make sure you are documenting what it is actually doing. A benefit of this was that much of the codebase was reviewed and any outstanding TODOs could be revisited and any necessary cleanup could be performed.
+
+# Entry 11 - Scrollable Sequence Table - Alex
+
+One thing we noticed was that the sequence table was truncated at an error length of 20, with no indication that there were more errors present. Sorting the errors in the table by column would reveal this truncation, but in some scenarios the lack of an indication that there was more data could lead to potentially problematic conclusions. For this reason, we made the table have a fixed height and implemented the table such that an overflow in the Y axis makes the content scrollable. With this implementation, the user has an indication that there is more data from the appearance of a scroll bar. Additionally, the user can scroll through some of this content--though much scrolling would be arduous and the interactions that we implemented are directly aimed at reducing the need for this type of usage.
+
+# Entry 12 - Web Page - Alex
+
+I added a Build and Deployment to create a web page from our repository. One thing I found was that GitHub Pages filters some of the folders in your repository out of the folders that are an option to create a build for. So, I reorganized our codebase such that `index.html` was in the root of our repository and all of its dependencies were satisfied. Additionally, I added/updated the title, header, nav (links), and footer. I added a link to this Process Book from our web page, as well as adding a link for our Demo Video. You can find our deployment [here](https://illato.github.io/conseq/).
 
