@@ -211,5 +211,9 @@ One thing we noticed was that the sequence table was truncated at an error lengt
 
 # Entry 12 - Web Page - Alex
 
-I added a Build and Deployment to create a web page from our repository. One thing I found was that GitHub Pages filters some of the folders in your repository out of the folders that are an option to create a build for. So, I reorganized our codebase such that `index.html` was in the root of our repository and all of its dependencies were satisfied. Additionally, I added/updated the title, header, nav (links), and footer. I added a link to this Process Book from our web page, as well as adding a link for our Demo Video. You can find our deployment [here](https://illato.github.io/conseq/).
+I added a Build and Deployment to create a web page from our repository. One thing I found was that GitHub Pages filters some of the folders in your repository out of the folders that are an option to create a build for. So, I reorganized our codebase such that `index.html` was in the root of our repository and all of its dependencies were satisfied. Additionally, I added/updated the title, header, nav (links), and footer. I added a link to this Process Book from our web page, as well as adding a link for our Demo Video. 
+
+![image](https://user-images.githubusercontent.com/93744440/205467285-cf29e58e-f85b-414f-a1b0-89e76f55ac34.png)
+
+You can find our deployment [here](https://illato.github.io/conseq/).
 
